@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day-10 Grid layout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+
+    <div class="page" id="mainpage">
+        <div class="navbar" id="mainnav">
+            <div class="topbar" id="row1">
+                <div class="logo" id="brandlogo">
+                    <a href="#" id="logolink">
+                         <svg viewBox="0 0 188 28" fill="none" xmlns="http://www.w3.org/2000/svg" width="188" aria-hidden="true" data-test-id="header-desktop:decathlon-logo"><path d="M57.5509 23.8H70.7949V19.544H62.5909V15.974H69.8569V12.012H62.5909V8.442H70.7949V4.2H57.5509V23.8ZM87.2309 15.358C85.3129 18.41 83.4509 19.684 81.0569 19.684C77.9489 19.684 76.1429 17.5 76.1429 13.706C76.1429 10.108 77.8089 8.316 80.3709 8.316C82.0649 8.316 83.4649 9.072 83.8989 11.592H88.9389C88.3929 6.79 85.3269 3.808 80.4269 3.808C74.7429 3.808 71.0049 7.82599 71.0049 13.986C71.0049 20.188 74.7429 24.192 80.8889 24.192C84.9069 24.192 87.6369 22.512 89.4429 20.244H96.3169V23.8H101.329V4.2H94.2169L87.2309 15.358ZM96.3169 16.31H91.8789L96.3169 9.1V16.31ZM46.7989 4.2H39.4349V23.8H46.7989C52.6369 23.8 56.4029 19.95 56.4029 14C56.4029 8.05 52.6369 4.2 46.7989 4.2ZM46.7289 19.544H44.4749V8.442H46.7289C49.6409 8.442 51.2789 10.5 51.2789 14C51.2789 17.486 49.6409 19.544 46.7289 19.544ZM159.177 3.808C153.255 3.808 149.279 7.826 149.279 14C149.279 20.174 153.255 24.192 159.177 24.192C165.113 24.192 169.075 20.174 169.075 14C169.075 7.82601 165.113 3.808 159.177 3.808ZM159.177 19.684C156.265 19.684 154.431 17.738 154.431 14C154.431 10.262 156.265 8.316 159.177 8.316C162.103 8.316 163.923 10.262 163.923 14C163.923 17.738 162.103 19.684 159.177 19.684ZM102.589 8.442H107.531V23.8H112.571V8.442H117.513V4.2H102.589L102.589 8.442ZM181.941 4.2V14.994L175.445 4.2H170.223V23.8H175.095V12.558L181.857 23.8H186.813V4.2L181.941 4.2ZM142.139 4.2H137.099V23.8H149.741V19.558H142.139V4.2ZM130.603 11.676H123.813V4.2H118.773V23.8H123.813V15.904H130.603V23.8H135.643V4.2H130.603V11.676Z" fill="#3643BA"></path><path d="M25.2111 0C14.2668 0 0.653107 11.3236 0.653107 20.7085C0.653107 25.5554 4.37614 28 9.29335 28C12.904 28 17.2733 26.6794 21.488 24.1365V5.40893C20.3641 7.33366 15.0816 15.0888 10.8388 19.2193C8.67519 21.3266 6.96119 22.2398 5.48603 22.2398C3.82822 22.2398 3.04147 21.1159 3.04147 19.4441C3.04147 11.8575 15.8122 1.99498 24.2698 1.99498C27.754 1.99498 30.0018 3.54039 30.0018 6.54692C30.0018 9.30055 28.1333 12.7566 24.9441 15.9458V21.7481C30.5076 17.3507 33.8373 11.7451 33.8373 7.22127C33.8373 2.4586 30.1283 0 25.2111 0Z" fill="#3643BA"></path></svg>   </a>
+                </div>
+
+                <div class="searchbox" id="findbox">
+                    <i class="fa-solid fa-magnifying-glass searchicon" id="searchico"></i>
+                    <input type="text" id="searchinput" placeholder='Search for "Rain Coats"'>
+                </div>
+
+                <div class="links" id="rightlinks">
+                    <a href="#signin" class="item" id="signinlink">
+                        <i class="fa-regular fa-user icon"></i>
+                        <span class="txt">Sign In</span>
+                    </a>
+                    <a href="#store" class="item" id="storelink">
+                        <i class="fa-solid fa-store icon"></i>
+                        <span class="txt">My Store</span>
+                    </a>
+                    <a href="#support" class="item" id="supportlink">
+                        <i class="fa-regular fa-circle-question icon"></i>
+                        <span class="txt">Support</span>
+                    </a>
+                    <a href="#wishlist" class="item" id="wishlistlink">
+                        <i class="fa-regular fa-heart icon"></i>
+                        <span class="txt">Wishlist</span>
+                    </a>
+                    <a href="#cart" class="item" id="cartlink">
+                        <i class="fa-solid fa-cart-shopping icon"></i>
+                        <span class="txt">Cart</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bottombar" id="row2">
+                <div class="menu" id="catmenu">
+                    <a href="#sports" id="sportslink">All Sports</a>
+                    <a href="#men" id="menlink">Men</a>
+                    <a href="#women" id="womenlink">Women</a>
+                    <a href="#kids" id="kidslink">Kids</a>
+                </div>
+
+                <div class="loc" id="delivery">
+                    <span>Delivery to </span>
+                    <a href="#location" id="loclink">Bangalore Central, Bangalore, 560001, Karnataka</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="prodgrid" id="mygrid">
+            <div class="card" id="box1">
+                <div class="imgwrap">
+                    <img src="https://contents.mediadecathlon.com/p3084074/27a830cca01506402454223c1d95ac7c/men-s-short-sleeved-t-shirt-black.jpg?format=auto&quality=70&f=320x0" alt="DOMYOS Men's Fitness Cotton T-Shirt 100 Sportee - Grey" class="pic">
+                </div>
+                <h3 class="ptitle">DOMYOS Men's Fitness Cotton T-Shirt 100 Sportee - Grey</h3>
+                <div class="ratingrow">
+                    <span class="stars">★★★★★</span>
+                    <span class="count">16.5k</span>
+                    <span class="colors">●◐ +14</span>
+                </div>
+                <div class="pricerow">
+                    <span class="price">₹299</span>
+                </div>
+                <div class="mrp">MRP ₹399</div>
+                <div class="offer">Buy 2 @ ₹798 &amp; Save ₹99</div>
+                <div class="btnrow">
+                    <button type="button" class="heartbtn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+                    <button type="button" class="addbtn">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="card" id="box2">
+                <div class="imgwrap">
+                    <img src="https://contents.mediadecathlon.com/p2731125/4ce44993e6bdaf1c8fda19c445715187/men-s-fitness-cotton-t-shirt-100-sportee-white.jpg?format=auto&quality=70&f=320x0" alt="DOMYOS Men's Fitness Breathable Long-Sleeved T-Shirt" class="pic">
+                </div>
+                <h3 class="ptitle">DOMYOS Men's Fitness Breathable Long-Sleeved T-Shir...</h3>
+                <div class="ratingrow">
+                    <span class="stars">★★★★★</span>
+                    <span class="count">2.5k</span>
+                    <span class="colors">◐●</span>
+                </div>
+                <div class="pricerow">
+                    <span class="price">₹499</span>
+                </div>
+                <div class="mrp">MRP ₹699</div>
+                <div class="btnrow">
+                    <button type="button" class="heartbtn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+                    <button type="button" class="addbtn">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="card" id="box3">
+                <div class="imgwrap">
+                    <img src="https://contents.mediadecathlon.com/p3243565/15f03b31cdd78a88d1d732bc2df6b900/men-s-golf-cotton-short-sleeve-polo-shirt-mw50-black.jpg?format=auto&quality=70&f=320x0" alt="INESIS Men Golf Polo T-Shirt Cotton Regular Fit Black MW100" class="pic">
+                </div>
+                <h3 class="ptitle">INESIS Men Golf Polo T-Shirt Cotton Regular Fit Black MW100</h3>
+                <div class="ratingrow">
+                    <span class="stars">★★★★☆</span>
+                    <span class="count">3.4k</span>
+                    <span class="colors">◐● +6</span>
+                </div>
+                <div class="pricerow">
+                    <span class="price">₹399</span>
+                    <span class="disc">60% off</span>
+                </div>
+                <div class="mrp">MRP ₹999</div>
+                <div class="btnrow">
+                    <button type="button" class="heartbtn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+                    <button type="button" class="addbtn">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="card" id="box4">
+                <div class="imgwrap">
+                    <img src="https://contents.mediadecathlon.com/p2731120/584ad6c0ad657e2b8b03ca0bacbb9339/men-s-fitness-breathable-long-sleeved-t-shirt-100-black.jpg?format=auto&quality=70&f=320x0" alt="INESIS Men Golf Polo T-Shirt 500 Mottled Mint" class="pic">
+                </div>
+                <h3 class="ptitle">INESIS Men Golf Polo T-Shirt 500 Mottled Mint</h3>
+                <div class="ratingrow">
+                    <span class="stars">★★★★☆</span>
+                    <span class="count">1.5k</span>
+                    <span class="colors">◐● +5</span>
+                </div>
+                <div class="pricerow">
+                    <span class="price">₹399</span>
+                    <span class="disc">50% off</span>
+                </div>
+                <div class="mrp">MRP ₹799</div>
+                <div class="btnrow">
+                    <button type="button" class="heartbtn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+                    <button type="button" class="addbtn">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="card" id="box5">
+                <div class="imgwrap">
+                    <img src="https://contents.mediadecathlon.com/p2731049/8f30f59d2f8eb1093b71511d98cec4e5/men-s-fitness-cotton-t-shirt-100-sportee-grey.jpg?format=auto&quality=70&f=320x0" alt="KIPSTA Men's Football Training T-Shirt F100 - Navy" class="pic">
+                </div>
+                <h3 class="ptitle">KIPSTA Men's Football Training T-Shirt F100 - Navy</h3>
+                <div class="ratingrow">
+                    <span class="stars">★★★★☆</span>
+                    <span class="count">4.8k</span>
+                    <span class="colors">●◐ +4</span>
+                </div>
+                <div class="pricerow">
+                    <span class="price">₹349</span>
+                    <span class="disc">30% off</span>
+                </div>
+                <div class="mrp">MRP ₹499</div>
+                <div class="btnrow">
+                    <button type="button" class="heartbtn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+                    <button type="button" class="addbtn">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="card" id="box6">
+                <div class="imgwrap">
+                    <img src="https://contents.mediadecathlon.com/p2731056/a5a251f6235798f515940c6146f31f66/men-s-fitness-breathable-long-sleeved-t-shirt-100-grey.jpg?format=auto&quality=70&f=320x0" alt="KALENJI Men's Running Dry Breathable T-Shirt - White" class="pic">
+                </div>
+                <h3 class="ptitle">KALENJI Men's Running Dry Breathable T-Shirt - White</h3>
+                <div class="ratingrow">
+                    <span class="stars">★★★★★</span>
+                    <span class="count">9.2k</span>
+                    <span class="colors">●◐ +8</span>
+                </div>
+                <div class="pricerow">
+                    <span class="price">₹449</span>
+                </div>
+                <div class="mrp">MRP ₹599</div>
+                <div class="offer">Buy 2 @ ₹798 &amp; Save ₹100</div>
+                <div class="btnrow">
+                    <button type="button" class="heartbtn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+                    <button type="button" class="addbtn">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="card" id="box7">
+                <div class="imgwrap">
+                    <img src="https://contents.mediadecathlon.com/p2236490/79cb0c06501629d1184ef821738896e4/men-golf-polo-t-shirt-cotton-regular-fit-black-mw100.jpg?format=auto&quality=70&f=320x0" alt="QUECHUA Men's Hiking Quick-Dry T-Shirt MH100 - Olive" class="pic">
+                </div>
+                <h3 class="ptitle">QUECHUA Men's Hiking Quick-Dry T-Shirt MH100 - Olive</h3>
+                <div class="ratingrow">
+                    <span class="stars">★★★★★</span>
+                    <span class="count">6.1k</span>
+                    <span class="colors">◐● +3</span>
+                </div>
+                <div class="pricerow">
+                    <span class="price">₹599</span>
+                    <span class="disc">25% off</span>
+                </div>
+                <div class="mrp">MRP ₹799</div>
+                <div class="btnrow">
+                    <button type="button" class="heartbtn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+                    <button type="button" class="addbtn">Add to cart</button>
+                </div>
+            </div>
+
+            <div class="card" id="box8">
+                <div class="imgwrap">
+                    <img src="https://contents.mediadecathlon.com/p1827799/a1abc6a2ec6a4098b40f8379a4809d97/men-golf-polo-t-shirt-500-mottled-mint.jpg?format=auto&quality=70&f=320x0" alt="ARTENGO Men's Tennis Polo T-Shirt Essential - Blue" class="pic">
+                </div>
+                <h3 class="ptitle">ARTENGO Men's Tennis Polo T-Shirt Essential - Blue</h3>
+                <div class="ratingrow">
+                    <span class="stars">★★★★☆</span>
+                    <span class="count">1.9k</span>
+                    <span class="colors">●◐ +2</span>
+                </div>
+                <div class="pricerow">
+                    <span class="price">₹699</span>
+                    <span class="disc">30% off</span>
+                </div>
+                <div class="mrp">MRP ₹999</div>
+                <div class="btnrow">
+                    <button type="button" class="heartbtn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
+                    <button type="button" class="addbtn">Add to cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
