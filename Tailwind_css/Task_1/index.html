@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hemanathan T — Aspiring MERN Stack Developer</title>
+  <meta name="description" content="Portfolio of Hemanathan T — Aspiring MERN Stack Developer in Chennai actively seeking Frontend, React, or Full-Stack Developer roles and internships." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121211'/%3E%3Ctext x='27' y='45' font-family='Georgia,serif' font-size='35' text-anchor='middle' fill='%23F5F2EA'%3EH%3C/text%3E%3Ccircle cx='47' cy='43' r='4.5' fill='%23D04A2B'/%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ----------------------------------------------------------------
+       Semantic Design Tokens — Warm Travertine (Light) / Obsidian (Dark)
+       Dual Accent: Signal Copper + Mineral Teal
+    ---------------------------------------------------------------- */
+    :root {
+      --font-display: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --bg: #F5F2EA;
+      --bg-header: rgba(245, 242, 234, 0.86);
+      --surface: #FFFFFF;
+      --surface-soft: #ECE8DE;
+      --surface-contrast: #121211;
+      --surface-contrast-text: #F2EFE9;
+      --surface-contrast-muted: #A6A197;
+      --ink: #141412;
+      --ink-secondary: #3C3A35;
+      --ink-muted: #615E56;
+      --border: #DDD8CC;
+      --border-strong: #171715;
+      --accent: #D04A2B;
+      --accent-teal: #1A5F5A;
+      --tag-bg: #EAE5DA;
+      --tag-ink: #2E2C28;
+      --toggle-track: #E3DED2;
+      --toggle-knob: #FFFFFF;
+      --shadow-card: 0 24px 50px -24px rgba(18, 18, 17, 0.14);
+      --watermark: rgba(20, 20, 18, 0.055);
+      --mock-bg: #E7E2D7;
+    }
+
+    /* Dark Mode triggered via pure HTML checkbox + CSS sibling selector */
+    .theme-checkbox {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .theme-checkbox:checked ~ .site-shell {
+      --bg: #0E0E0D;
+      --bg-header: rgba(14, 14, 13, 0.86);
+      --surface: #171614;
+      --surface-soft: #201F1C;
+      --surface-contrast: #080807;
+      --surface-contrast-text: #F5F2EA;
+      --surface-contrast-muted: #9D988E;
+      --ink: #F2EFE9;
+      --ink-secondary: #D4CFC5;
+      --ink-muted: #9C978D;
+      --border: #2A2824;
+      --border-strong: #F2EFE9;
+      --accent: #EC6F4F;
+      --accent-teal: #4DB8AF;
+      --tag-bg: #23211E;
+      --tag-ink: #DDD8CE;
+      --toggle-track: #262421;
+      --toggle-knob: #EC6F4F;
+      --shadow-card: 0 28px 60px -24px rgba(0, 0, 0, 0.65);
+      --watermark: rgba(242, 239, 233, 0.045);
+      --mock-bg: #1F1D1A;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: #F5F2EA;
+      overflow-x: hidden;
+    }
+
+    .site-shell {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-mono-tech { font-family: var(--font-mono); }
+
+    /* Semantic surface helpers */
+    .surface-bg { background-color: var(--bg); }
+    .surface-card {
+      background-color: var(--surface);
+      border-color: var(--border);
+      transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .surface-soft { background-color: var(--surface-soft); }
+    .surface-contrast {
+      background-color: var(--surface-contrast);
+      color: var(--surface-contrast-text);
+    }
+    .mock-bg { background-color: var(--mock-bg); transition: background-color 0.4s ease; }
+    .ink-main { color: var(--ink); }
+    .ink-sub { color: var(--ink-secondary); }
+    .ink-muted { color: var(--ink-muted); }
+    .border-hairline { border-color: var(--border); }
+    .border-strong { border-color: var(--border-strong); }
+    .accent-copper { color: var(--accent); }
+    .accent-teal { color: var(--accent-teal); }
+    .bg-accent-copper { background-color: var(--accent); }
+    .bg-accent-teal { background-color: var(--accent-teal); }
+    .tag-chip {
+      background-color: var(--tag-bg);
+      color: var(--tag-ink);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .header-glass {
+      background-color: var(--bg-header);
+      border-color: var(--border);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+    .shadow-elevated { box-shadow: var(--shadow-card); }
+    .watermark-text { color: var(--watermark); }
+
+    /* Tactile paper grain overlay */
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+
+    /* Dark / Light Toggle Pill Animation */
+    .theme-toggle-label {
+      background-color: var(--toggle-track);
+      border-color: var(--border);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+    .theme-toggle-thumb {
+      background-color: var(--toggle-knob);
+      transform: translateX(0);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+    }
+    .theme-checkbox:checked ~ .site-shell .theme-toggle-thumb {
+      transform: translateX(24px);
+    }
+    .icon-sun { opacity: 1; color: var(--accent); transition: opacity 0.3s ease, transform 0.4s ease; }
+    .icon-moon { opacity: 0.42; color: var(--ink-muted); transition: opacity 0.3s ease, transform 0.4s ease; }
+    .theme-checkbox:checked ~ .site-shell .icon-sun {
+      opacity: 0.4;
+      color: var(--ink-muted);
+      transform: rotate(-35deg);
+    }
+    .theme-checkbox:checked ~ .site-shell .icon-moon {
+      opacity: 1;
+      color: #FFFFFF;
+      transform: rotate(0deg);
+    }
+
+    /* ----------------------------------------------------------------
+       Signature Keyframe Choreography
+    ---------------------------------------------------------------- */
+    @keyframes fadeUpReveal {
+      0% { opacity: 0; transform: translate3d(0, 26px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes curtainLine {
+      0% { opacity: 0; transform: translate3d(0, 108%, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -10px, 0); }
+    }
+    @keyframes floatNode {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 6px, 0); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes dataPacket {
+      0% { left: 0%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { left: 100%; opacity: 0; }
+    }
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    @keyframes cardFilterIn {
+      0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .anim-curtain {
+      display: inline-block;
+      animation: curtainLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-fade-up { animation: fadeUpReveal 0.82s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-delay-1 { animation-delay: 80ms; }
+    .anim-delay-2 { animation-delay: 180ms; }
+    .anim-delay-3 { animation-delay: 280ms; }
+    .anim-delay-4 { animation-delay: 380ms; }
+    .anim-delay-5 { animation-delay: 490ms; }
+
+    .anim-float { animation: floatSlow 7.5s ease-in-out infinite; }
+    .anim-float-node { animation: floatNode 6s ease-in-out infinite; }
+    .anim-beacon { animation: pulseBeacon 2.8s ease-in-out infinite; }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
+
+    .packet-dot {
+      position: absolute;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%);
+      animation: dataPacket 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+    .packet-delay-2 { animation-delay: 1.1s; }
+    .packet-delay-3 { animation-delay: 2.2s; }
+
+    /* Scroll-linked progress hairline + section reveals */
+    @supports (animation-timeline: scroll()) {
+      @keyframes scrollProgressGrow {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+      .scroll-progress-bar {
+        transform-origin: left center;
+        animation: scrollProgressGrow linear both;
+        animation-timeline: scroll(root block);
+      }
+
+      @keyframes viewReveal {
+        from { opacity: 0.12; transform: translate3d(0, 30px, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      .scroll-reveal {
+        animation: viewReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 4% cover 24%;
+      }
+    }
+    @supports not (animation-timeline: scroll()) {
+      .scroll-progress-bar { display: none; }
+    }
+
+    /* Pure-CSS Interactive Project Filter Tabs */
+    .filter-radio {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    #f-all:checked ~ .filter-bar label[for="f-all"],
+    #f-mern:checked ~ .filter-bar label[for="f-mern"],
+    #f-react:checked ~ .filter-bar label[for="f-react"],
+    #f-motion:checked ~ .filter-bar label[for="f-motion"] {
+      background-color: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .project-item {
+      animation: cardFilterIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #f-mern:checked ~ .projects-layout .project-item:not([data-cat~="mern"]),
+    #f-react:checked ~ .projects-layout .project-item:not([data-cat~="react"]),
+    #f-motion:checked ~ .projects-layout .project-item:not([data-cat~="motion"]) {
+      display: none;
+    }
+
+    /* Native <details> Accordion & Mobile Nav */
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    .exp-plus { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease; }
+    details[open] > summary .exp-plus { transform: rotate(45deg); color: var(--accent); }
+    details[open] .exp-content { animation: fadeUpReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Tactile Underline & Button Wipe */
+    .link-underline { position: relative; }
+    .link-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .link-underline:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--bg);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+    }
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--accent);
+      transform: translateY(102%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+    .btn-primary:hover::before { transform: translateY(0); }
+    .btn-primary:hover { color: #FFFFFF; transform: translateY(-2px); }
+
+    .input-line {
+      background-color: transparent;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      transition: border-color 0.3s ease;
+    }
+    .input-line:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .vertical-label {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    .crosshair { position: relative; }
+    .crosshair::before,
+    .crosshair::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      border-color: var(--accent);
+      opacity: 0.7;
+    }
+    .crosshair::before { top: -6px; left: -6px; border-top: 1.5px solid; border-left: 1.5px solid; }
+    .crosshair::after { bottom: -6px; right: -6px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .marquee-track, .packet-dot { animation: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Pure-CSS Dark Mode State Toggle -->
+  <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Toggle dark mode" />
+
+  <div class="site-shell paper-grain selection:bg-[#D04A2B] selection:text-white">
+
+    <!-- ================================================================
+         Sticky Editorial Navigation + Dark Mode Toggle
+    ================================================================ -->
+    <header class="header-glass sticky top-0 z-50 border-b backdrop-blur-md">
+      <div class="scroll-progress-bar h-[2px] w-full bg-accent-copper"></div>
+
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8 lg:px-10">
+        <!-- Brand Monogram -->
+        <a href="#top" class="group flex items-baseline gap-1 text-2xl leading-none tracking-tight ink-main">
+          <span class="font-display">Hemanathan T</span>
+        </a>
+
+        <!-- Desktop Internal Anchor Nav -->
+        <nav aria-label="Primary Navigation" class="hidden items-center gap-8 text-sm font-medium ink-muted md:flex">
+          <a href="#projects" class="link-underline transition-colors hover:text-[var(--ink)]">Projects</a>
+          <a href="#stack" class="link-underline transition-colors hover:text-[var(--ink)]">Skills</a>
+          <a href="#education" class="link-underline transition-colors hover:text-[var(--ink)]">Education</a>
+          <a href="#experience" class="link-underline transition-colors hover:text-[var(--ink)]">Background</a>
+        </nav>
+
+        <!-- Right Controls: Dark Mode Switch + Hire Me CTA -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <label for="theme-toggle" title="Toggle Dark / Light Mode" class="theme-toggle-label relative flex h-8 w-14 cursor-pointer items-center justify-between rounded-full border px-1.5 select-none">
+            <span class="theme-toggle-thumb absolute left-1 top-1 h-6 w-6 rounded-full shadow-sm"></span>
+            <!-- Sun Icon -->
+            <svg class="icon-sun relative z-10 h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+              <line x1="4.22" y1="4.22" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.78" y2="19.78" />
+              <line x1="2" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="22" y2="12" />
+              <line x1="4.22" y1="19.78" x2="6.34" y2="17.66" />
+              <line x1="17.66" y1="6.34" x2="19.78" y2="4.22" />
+            </svg>
+            <!-- Moon Icon -->
+            <svg class="icon-moon relative z-10 h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </label>
+
+          <a href="#contact" class="btn-primary hidden items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-wider sm:inline-flex">
+            <span>Hire Me</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <!-- Mobile Pure-HTML Menu -->
+          <details class="relative md:hidden">
+            <summary class="surface-card flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border ink-main" aria-label="Toggle Menu">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <line x1="4" y1="8" x2="20" y2="8" />
+                <line x1="4" y1="16" x2="20" y2="16" />
+              </svg>
+            </summary>
+            <div class="surface-card shadow-elevated absolute right-0 mt-3 w-48 rounded-2xl border p-3">
+              <nav class="flex flex-col space-y-1 text-sm font-medium ink-main">
+                <a href="#projects" class="rounded-lg px-3 py-2 hover:bg-[var(--surface-soft)]">Projects</a>
+                <a href="#stack" class="rounded-lg px-3 py-2 hover:bg-[var(--surface-soft)]">Skills</a>
+                <a href="#education" class="rounded-lg px-3 py-2 hover:bg-[var(--surface-soft)]">Education</a>
+                <a href="#experience" class="rounded-lg px-3 py-2 hover:bg-[var(--surface-soft)]">Background</a>
+                <div class="my-1 border-t border-hairline"></div>
+                <a href="#contact" class="btn-primary rounded-lg px-3 py-2 text-center text-xs font-semibold uppercase tracking-wider">Hire Me</a>
+              </nav>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================================================================
+           HERO — Aspiring Developer Identity × Hero Sculpture Image
+      ================================================================ -->
+      <section class="relative overflow-hidden border-b border-hairline pb-14 pt-10 sm:pb-16 sm:pt-14 lg:pb-20 lg:pt-16">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+          <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+
+            <!-- Left Column: Aspiring Developer Pitch -->
+            <div class="lg:col-span-7">
+              <div class="anim-fade-up mb-6 inline-flex items-center gap-2.5 rounded-full border border-hairline surface-card px-3.5 py-1.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] ink-main">
+                <span class="anim-beacon bg-accent-teal inline-block h-2 w-2 rounded-full"></span>
+                <span>Open to Work</span>
+                <span class="accent-copper">/</span>
+                <span class="ink-muted">Chennai &amp; Remote</span>
+              </div>
+
+              <h1 class="font-display text-[clamp(3.1rem,7vw,5.75rem)] leading-[1.06] tracking-[-0.025em] ink-main">
+                <span class="block overflow-hidden pb-3 -mb-2.5">
+                  <span class="anim-curtain anim-delay-1">Aspiring</span>
+                </span>
+                <span class="block overflow-hidden pb-3 -mb-2.5">
+                  <span class="anim-curtain anim-delay-2"><em class="font-normal italic accent-copper">MERN stack</em></span>
+                </span>
+                <span class="block overflow-hidden pb-3">
+                  <span class="anim-curtain anim-delay-3">developer<span class="accent-teal">.</span></span>
+                </span>
+              </h1>
+
+              <p class="anim-fade-up anim-delay-3 mt-7 max-w-xl text-base leading-relaxed ink-muted sm:text-lg">
+                I&rsquo;m <strong class="font-semibold ink-main">Hemanathan T</strong>, a Computer Science graduate (B.E. 2024) building full-stack web applications with React, Node.js, Express, and MongoDB. Actively seeking <strong class="font-medium ink-main">Junior Developer</strong> or <strong class="font-medium ink-main">Internship</strong> roles where I can contribute clean code and grow with a strong engineering team.
+              </p>
+
+              <!-- Job Seeker CTA Row -->
+              <div class="anim-fade-up anim-delay-4 mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
+                <a href="#projects" class="btn-primary group inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-sm font-medium shadow-sm">
+                  <span>View My Projects</span>
+                  <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-y-0.5">↓</span>
+                </a>
+                <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-strong px-6 py-3.5 text-sm font-medium ink-main transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]">
+                  <span>Contact for Hiring</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+
+              <!-- Quick Recruiter Snapshot -->
+              <dl class="anim-fade-up anim-delay-5 mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-hairline pt-7">
+                <div>
+                  <dt class="font-mono-tech text-[10px] uppercase tracking-[0.16em] ink-muted">Target Role</dt>
+                  <dd class="font-display mt-1 text-2xl ink-main sm:text-3xl">MERN / React</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tech text-[10px] uppercase tracking-[0.16em] ink-muted">Availability</dt>
+                  <dd class="font-display mt-1 text-2xl accent-teal sm:text-3xl">Immediate</dd>
+                </div>
+                <div>
+                  <dt class="font-mono-tech text-[10px] uppercase tracking-[0.16em] ink-muted">Location</dt>
+                  <dd class="font-display mt-1 text-2xl ink-main sm:text-3xl">Chennai</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Right Column: Hero Sculpture Image from ./assets/hero-sculpture.png -->
+            <div class="anim-fade-up anim-delay-3 relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+              <div class="relative flex items-stretch gap-3">
+                <div class="hidden select-none items-end justify-center pb-2 sm:flex">
+                  <span class="vertical-label font-mono-tech text-[10px] uppercase tracking-[0.26em] ink-muted">
+                    PORTFOLIO &mdash; CHENNAI, IN
+                  </span>
+                </div>
+
+                <div class="crosshair relative flex-1">
+                  <div class="anim-float shadow-elevated mock-bg group relative aspect-[4/4.8] max-h-[520px] w-full overflow-hidden rounded-2xl border border-hairline">
+                    <img
+                      src="./assets/hero-sculpture.png"
+                      alt="Architectural sculpture representing full-stack MERN development"
+                      class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+
+                    <!-- Subtle dark gradient at bottom for badge legibility -->
+                    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#121211]/90 via-[#121211]/40 to-transparent"></div>
+
+                    <!-- Floating MERN Stack Plate -->
+                    <div class="anim-float-node absolute inset-x-4 bottom-4 z-10 rounded-xl border border-white/15 bg-[#121211]/85 p-4 text-[#F5F2EA] backdrop-blur-md">
+                      <div class="mb-2.5 flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#C9C4BA]">
+                        <span class="flex items-center gap-1.5">
+                          <span class="anim-beacon inline-block h-1.5 w-1.5 rounded-full bg-[#4DB8AF]"></span>
+                          Core Stack
+                        </span>
+                        <span class="text-[#EC6F4F]">REST &middot; JWT</span>
+                      </div>
+                      <div class="grid grid-cols-4 gap-1.5 text-center font-mono-tech text-[10px]">
+                        <div class="rounded-md border border-white/15 bg-white/5 py-1.5"><span class="block text-sm font-semibold text-[#4DB8AF]">M</span>DB</div>
+                        <div class="rounded-md border border-white/15 bg-white/5 py-1.5"><span class="block text-sm font-semibold text-[#F5F2EA]">E</span>API</div>
+                        <div class="rounded-md border border-white/15 bg-white/5 py-1.5"><span class="block text-sm font-semibold text-[#EC6F4F]">R</span>UI</div>
+                        <div class="rounded-md border border-white/15 bg-white/5 py-1.5"><span class="block text-sm font-semibold text-[#4DB8AF]">N</span>JS</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           Infinite Dual-Tone MERN Ticker Ribbon
+      ================================================================ -->
+      <section aria-label="Core Technology Ticker" class="surface-contrast marquee-wrapper overflow-hidden border-b border-hairline py-4">
+        <div class="marquee-track flex items-center gap-8 font-mono-tech text-[11px] uppercase tracking-[0.22em]">
+          <span class="flex items-center gap-8 whitespace-nowrap">
+            <span>MongoDB</span><span class="text-[#EC6F4F]">◆</span>
+            <span>Express.js</span><span class="text-[#4DB8AF]">◆</span>
+            <span>React.js</span><span class="text-[#EC6F4F]">◆</span>
+            <span>Node.js</span><span class="text-[#4DB8AF]">◆</span>
+            <span>Redux Toolkit</span><span class="text-[#EC6F4F]">◆</span>
+            <span>REST APIs</span><span class="text-[#4DB8AF]">◆</span>
+            <span>JWT Authentication</span><span class="text-[#EC6F4F]">◆</span>
+            <span>JavaScript ES6+</span><span class="text-[#4DB8AF]">◆</span>
+            <span>Tailwind CSS</span><span class="text-[#EC6F4F]">◆</span>
+            <span>Framer Motion</span><span class="text-[#4DB8AF]">◆</span>
+            <span>Git &amp; GitHub</span><span class="text-[#EC6F4F]">◆</span>
+          </span>
+          <span class="flex items-center gap-8 whitespace-nowrap" aria-hidden="true">
+            <span>MongoDB</span><span class="text-[#EC6F4F]">◆</span>
+            <span>Express.js</span><span class="text-[#4DB8AF]">◆</span>
+            <span>React.js</span><span class="text-[#EC6F4F]">◆</span>
+            <span>Node.js</span><span class="text-[#4DB8AF]">◆</span>
+            <span>Redux Toolkit</span><span class="text-[#EC6F4F]">◆</span>
+            <span>REST APIs</span><span class="text-[#4DB8AF]">◆</span>
+            <span>JWT Authentication</span><span class="text-[#EC6F4F]">◆</span>
+            <span>JavaScript ES6+</span><span class="text-[#4DB8AF]">◆</span>
+            <span>Tailwind CSS</span><span class="text-[#EC6F4F]">◆</span>
+            <span>Framer Motion</span><span class="text-[#4DB8AF]">◆</span>
+            <span>Git &amp; GitHub</span><span class="text-[#EC6F4F]">◆</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           01 — Projects (Using ./assets/ Images)
+      ================================================================ -->
+      <section id="projects" class="border-b border-hairline py-20 sm:py-28">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+          <!-- Section Heading -->
+          <div class="scroll-reveal mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="font-mono-tech mb-3 text-xs uppercase tracking-[0.2em] accent-copper">01 &mdash; Hands-On Projects</p>
+              <h2 class="font-display text-4xl leading-[1.02] tracking-tight ink-main sm:text-5xl lg:text-6xl">
+                What I&rsquo;ve <em class="italic ink-muted">built</em> so far
+              </h2>
+            </div>
+            <p class="max-w-sm text-sm leading-relaxed ink-muted">
+              Practical full-stack and frontend projects demonstrating state management, REST API integration, and responsive UI development.
+            </p>
+          </div>
+
+          <!-- Zero-JS Filter Radios -->
+          <input class="filter-radio" type="radio" name="pf" id="f-all" checked />
+          <input class="filter-radio" type="radio" name="pf" id="f-mern" />
+          <input class="filter-radio" type="radio" name="pf" id="f-react" />
+          <input class="filter-radio" type="radio" name="pf" id="f-motion" />
+
+          <!-- Clean Filter Strip -->
+          <div class="filter-bar mb-12 flex flex-wrap items-center gap-2 border-b border-hairline pb-6" role="tablist" aria-label="Filter projects">
+            <label for="f-all" class="cursor-pointer select-none rounded-full border border-hairline px-4 py-1.5 text-xs font-medium ink-muted transition-all duration-300 hover:border-[var(--ink)] hover:text-[var(--ink)]">
+              All Projects <span class="font-mono-tech ml-1 opacity-70">04</span>
+            </label>
+            <label for="f-mern" class="cursor-pointer select-none rounded-full border border-hairline px-4 py-1.5 text-xs font-medium ink-muted transition-all duration-300 hover:border-[var(--ink)] hover:text-[var(--ink)]">
+              Full-Stack MERN <span class="font-mono-tech ml-1 opacity-70">02</span>
+            </label>
+            <label for="f-react" class="cursor-pointer select-none rounded-full border border-hairline px-4 py-1.5 text-xs font-medium ink-muted transition-all duration-300 hover:border-[var(--ink)] hover:text-[var(--ink)]">
+              React &amp; API <span class="font-mono-tech ml-1 opacity-70">02</span>
+            </label>
+            <label for="f-motion" class="cursor-pointer select-none rounded-full border border-hairline px-4 py-1.5 text-xs font-medium ink-muted transition-all duration-300 hover:border-[var(--ink)] hover:text-[var(--ink)]">
+              UI &amp; Motion <span class="font-mono-tech ml-1 opacity-70">02</span>
+            </label>
+          </div>
+
+          <div class="projects-layout space-y-12">
+
+            <!-- PROJECT 01: Shopping Cart (./assets/shopping-cart.png) -->
+            <article class="project-item scroll-reveal surface-card shadow-elevated group grid grid-cols-1 overflow-hidden rounded-2xl border lg:grid-cols-12" data-cat="mern motion">
+              <div class="mock-bg relative min-h-[260px] overflow-hidden lg:col-span-7">
+                <div class="absolute left-5 top-5 z-10 flex items-center gap-2">
+                  <span class="font-mono-tech rounded-full bg-[#121211]/85 px-3 py-1 text-[11px] text-[#F5F2EA] backdrop-blur-sm">01 &middot; Featured</span>
+                  <span class="font-mono-tech rounded-full bg-[#1A5F5A] px-3 py-1 text-[10px] uppercase tracking-wider text-white">MERN Stack</span>
+                </div>
+                <img
+                  src="./assets/shopping-cart.png"
+                  alt="Shopping Cart MERN Application Preview"
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+
+              <!-- Details column -->
+              <div class="flex flex-col justify-between p-7 sm:p-9 lg:col-span-5">
+                <div>
+                  <p class="font-mono-tech text-[11px] uppercase tracking-[0.16em] accent-copper">Commerce &middot; State &amp; API</p>
+                  <h3 class="font-display mt-2 text-4xl leading-tight ink-main transition-colors group-hover:text-[var(--accent)]">
+                    Shopping Cart
+                  </h3>
+                  <p class="mt-4 text-sm leading-relaxed ink-muted">
+                    Full-stack e-commerce cart experience built with React.js, Redux Toolkit, and Node/Express API patterns with MongoDB persistence &mdash; supporting product selection, dynamic quantity updates, and streamlined checkout flows.
+                  </p>
+
+                  <dl class="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-hairline pt-5 font-mono-tech text-[11px]">
+                    <div>
+                      <dt class="uppercase tracking-wider ink-muted">Client</dt>
+                      <dd class="mt-0.5 ink-main">React &middot; Redux Toolkit</dd>
+                    </div>
+                    <div>
+                      <dt class="uppercase tracking-wider ink-muted">Server</dt>
+                      <dd class="mt-0.5 ink-main">Node.js &middot; Express</dd>
+                    </div>
+                    <div>
+                      <dt class="uppercase tracking-wider ink-muted">Database</dt>
+                      <dd class="mt-0.5 ink-main">MongoDB Schema</dd>
+                    </div>
+                    <div>
+                      <dt class="uppercase tracking-wider ink-muted">Security</dt>
+                      <dd class="mt-0.5 ink-main">JWT Auth Ready</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-5">
+                  <div class="flex flex-wrap gap-1.5 font-mono-tech text-[10px]">
+                    <span class="tag-chip rounded px-2 py-1">Redux</span>
+                    <span class="tag-chip rounded px-2 py-1">Tailwind</span>
+                    <span class="tag-chip rounded px-2 py-1">JWT</span>
+                  </div>
+                  <div class="flex items-center gap-4 text-xs font-semibold ink-main">
+                    <button type="button" class="cursor-pointer transition-colors hover:text-[var(--accent)]">Source Code ↗</button>
+                    <button type="button" class="cursor-pointer ink-muted transition-colors hover:text-[var(--ink)]">Live Demo ↗</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Remaining 3 Projects — 3-Column Gallery -->
+            <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+
+              <!-- Project 02: Portfolio Website (./assets/portfolio-website.png) -->
+              <article class="project-item scroll-reveal surface-card group flex flex-col overflow-hidden rounded-2xl border p-4" data-cat="mern motion">
+                <div class="mock-bg relative aspect-[4/3] overflow-hidden rounded-xl">
+                  <span class="font-mono-tech absolute left-3 top-3 z-10 rounded-full bg-[#121211]/85 px-2.5 py-0.5 text-[10px] text-[#F5F2EA] backdrop-blur-sm">02</span>
+                  <img
+                    src="./assets/portfolio-website.png"
+                    alt="Portfolio Website Preview"
+                    class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div class="mt-4 flex flex-1 flex-col justify-between px-1 pb-1">
+                  <div>
+                    <div class="flex items-baseline justify-between gap-2">
+                      <h3 class="font-display text-2xl ink-main transition-colors group-hover:text-[var(--accent)]">Portfolio Website</h3>
+                      <span class="font-mono-tech text-[10px] uppercase tracking-wider accent-teal">Showcase</span>
+                    </div>
+                    <p class="mt-2 text-xs leading-relaxed ink-muted">
+                      Responsive developer portfolio built with semantic HTML, Tailwind CSS, dark/light theme support, and clean editorial typography.
+                    </p>
+                  </div>
+                  <div class="mt-5 flex items-center justify-between border-t border-hairline pt-3.5">
+                    <div class="flex gap-1.5 font-mono-tech text-[10px]">
+                      <span class="tag-chip rounded px-2 py-0.5">Tailwind</span>
+                      <span class="tag-chip rounded px-2 py-0.5">UI/UX</span>
+                    </div>
+                    <button type="button" class="cursor-pointer text-xs font-semibold ink-main hover:text-[var(--accent)]">Live Demo ↗</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Project 03: GitHub Finder (./assets/github-finder.png) -->
+              <article class="project-item scroll-reveal surface-card group flex flex-col overflow-hidden rounded-2xl border p-4" data-cat="react">
+                <div class="mock-bg relative aspect-[4/3] overflow-hidden rounded-xl">
+                  <span class="font-mono-tech absolute left-3 top-3 z-10 rounded-full bg-[#121211]/85 px-2.5 py-0.5 text-[10px] text-[#F5F2EA] backdrop-blur-sm">03</span>
+                  <img
+                    src="./assets/github-finder.png"
+                    alt="GitHub Finder Application Preview"
+                    class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div class="mt-4 flex flex-1 flex-col justify-between px-1 pb-1">
+                  <div>
+                    <div class="flex items-baseline justify-between gap-2">
+                      <h3 class="font-display text-2xl ink-main transition-colors group-hover:text-[var(--accent)]">GitHub Finder</h3>
+                      <span class="font-mono-tech text-[10px] uppercase tracking-wider accent-copper">API App</span>
+                    </div>
+                    <p class="mt-2 text-xs leading-relaxed ink-muted">
+                      Fast developer lookup interface consuming GitHub REST endpoints to search profiles, surface repository stats, and display user activity.
+                    </p>
+                  </div>
+                  <div class="mt-5 flex items-center justify-between border-t border-hairline pt-3.5">
+                    <div class="flex gap-1.5 font-mono-tech text-[10px]">
+                      <span class="tag-chip rounded px-2 py-0.5">React</span>
+                      <span class="tag-chip rounded px-2 py-0.5">REST API</span>
+                    </div>
+                    <button type="button" class="cursor-pointer text-xs font-semibold ink-main hover:text-[var(--accent)]">Live Demo ↗</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Project 04: Currency Converter (./assets/currency_converter.png) -->
+              <article class="project-item scroll-reveal surface-card group flex flex-col overflow-hidden rounded-2xl border p-4" data-cat="react">
+                <div class="mock-bg relative aspect-[4/3] overflow-hidden rounded-xl">
+                  <span class="font-mono-tech absolute left-3 top-3 z-10 rounded-full bg-[#121211]/85 px-2.5 py-0.5 text-[10px] text-[#F5F2EA] backdrop-blur-sm">04</span>
+                  <img
+                    src="./assets/currency_converter.png"
+                    alt="Currency Converter Application Preview"
+                    class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div class="mt-4 flex flex-1 flex-col justify-between px-1 pb-1">
+                  <div>
+                    <div class="flex items-baseline justify-between gap-2">
+                      <h3 class="font-display text-2xl ink-main transition-colors group-hover:text-[var(--accent)]">Currency Converter</h3>
+                      <span class="font-mono-tech text-[10px] uppercase tracking-wider accent-copper">Live Data</span>
+                    </div>
+                    <p class="mt-2 text-xs leading-relaxed ink-muted">
+                      Real-time exchange rate utility integrating live conversion APIs with clean numeric hierarchy and responsive Tailwind styling.
+                    </p>
+                  </div>
+                  <div class="mt-5 flex items-center justify-between border-t border-hairline pt-3.5">
+                    <div class="flex gap-1.5 font-mono-tech text-[10px]">
+                      <span class="tag-chip rounded px-2 py-0.5">React</span>
+                      <span class="tag-chip rounded px-2 py-0.5">API</span>
+                    </div>
+                    <button type="button" class="cursor-pointer text-xs font-semibold ink-main hover:text-[var(--accent)]">Live Demo ↗</button>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           02 — Core Skills (My MERN Skillset)
+      ================================================================ -->
+      <section id="stack" class="surface-contrast border-b border-hairline py-20 sm:py-28">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+          <div class="scroll-reveal mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p class="font-mono-tech mb-3 text-xs uppercase tracking-[0.2em] text-[#EC6F4F]">02 &mdash; Technical Skills</p>
+              <h2 class="font-display text-4xl leading-[1.02] tracking-tight text-[#F5F2EA] sm:text-5xl">
+                My <em class="italic text-[#4DB8AF]">MERN</em> toolkit
+              </h2>
+            </div>
+            <p class="max-w-sm text-sm leading-relaxed text-[#A6A197]">
+              Core technologies I practice daily to build production-ready frontend interfaces and backend APIs.
+            </p>
+          </div>
+
+          <div class="relative">
+            <div aria-hidden="true" class="pointer-events-none absolute left-8 right-8 top-12 hidden h-px bg-[#2D2B27] lg:block">
+              <span class="packet-dot bg-[#EC6F4F]"></span>
+              <span class="packet-dot packet-delay-2 bg-[#4DB8AF]"></span>
+              <span class="packet-dot packet-delay-3 bg-[#F5F2EA]"></span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <!-- M: MongoDB Skills -->
+              <div class="scroll-reveal group relative rounded-2xl border border-[#2B2925] bg-[#181715] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#4DB8AF]/60">
+                <div class="mb-6 flex items-center justify-between">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-[#4DB8AF]/40 bg-[#4DB8AF]/10 font-display text-3xl text-[#4DB8AF]">M</span>
+                  <span class="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#9D988E]">Database</span>
+                </div>
+                <h3 class="text-lg font-semibold text-[#F5F2EA]">MongoDB</h3>
+                <ul class="mt-4 space-y-2 border-t border-[#2B2925] pt-4 text-xs text-[#C9C4BA]">
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#4DB8AF]"></span>CRUD Operations</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#4DB8AF]"></span>Schema Design</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#4DB8AF]"></span>Mongoose ODM</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#4DB8AF]"></span>Querying &amp; Filtering</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#4DB8AF]"></span>MongoDB Atlas</li>
+                </ul>
+              </div>
+
+              <!-- E: Express.js Skills -->
+              <div class="scroll-reveal group relative rounded-2xl border border-[#2B2925] bg-[#181715] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#EC6F4F]/60">
+                <div class="mb-6 flex items-center justify-between">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-[#EC6F4F]/40 bg-[#EC6F4F]/10 font-display text-3xl text-[#EC6F4F]">E</span>
+                  <span class="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#9D988E]">Backend</span>
+                </div>
+                <h3 class="text-lg font-semibold text-[#F5F2EA]">Express.js</h3>
+                <ul class="mt-4 space-y-2 border-t border-[#2B2925] pt-4 text-xs text-[#C9C4BA]">
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#EC6F4F]"></span>REST API Routing</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#EC6F4F]"></span>Middleware &amp; CORS</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#EC6F4F]"></span>JWT Authentication</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#EC6F4F]"></span>Input Validation</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#EC6F4F]"></span>Error Handling</li>
+                </ul>
+              </div>
+
+              <!-- R: React.js Skills -->
+              <div class="scroll-reveal group relative rounded-2xl border border-[#2B2925] bg-[#181715] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#F5F2EA]/50">
+                <div class="mb-6 flex items-center justify-between">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-[#F5F2EA]/35 bg-white/5 font-display text-3xl text-[#F5F2EA]">R</span>
+                  <span class="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#9D988E]">Frontend</span>
+                </div>
+                <h3 class="text-lg font-semibold text-[#F5F2EA]">React.js</h3>
+                <ul class="mt-4 space-y-2 border-t border-[#2B2925] pt-4 text-xs text-[#C9C4BA]">
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#F5F2EA]"></span>Components &amp; Hooks</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#F5F2EA]"></span>Redux &amp; Redux Toolkit</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#F5F2EA]"></span>Tailwind CSS &amp; Bootstrap</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#F5F2EA]"></span>API Integration</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#F5F2EA]"></span>Framer Motion</li>
+                </ul>
+              </div>
+
+              <!-- N: Node.js Skills -->
+              <div class="scroll-reveal group relative rounded-2xl border border-[#2B2925] bg-[#181715] p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#4DB8AF]/60">
+                <div class="mb-6 flex items-center justify-between">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-[#4DB8AF]/40 bg-[#4DB8AF]/10 font-display text-3xl text-[#4DB8AF]">N</span>
+                  <span class="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#9D988E]">Server</span>
+                </div>
+                <h3 class="text-lg font-semibold text-[#F5F2EA]">Node.js</h3>
+                <ul class="mt-4 space-y-2 border-t border-[#2B2925] pt-4 text-xs text-[#C9C4BA]">
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#4DB8AF]"></span>JavaScript (ES6+)</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#4DB8AF]"></span>Async / Await &amp; Promises</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#4DB8AF]"></span>NPM &amp; Env Config</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#4DB8AF]"></span>REST Backend Logic</li>
+                  <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-[#4DB8AF]"></span>Git &amp; Gulp.js</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 grid grid-cols-2 gap-6 border-t border-[#2B2925] pt-8 text-xs text-[#A6A197] sm:grid-cols-4">
+            <div><span class="font-mono-tech block uppercase tracking-wider text-[#F5F2EA]">Markup &amp; Style</span>HTML5, CSS3, Bootstrap, Tailwind</div>
+            <div><span class="font-mono-tech block uppercase tracking-wider text-[#F5F2EA]">State &amp; Auth</span>Redux.js, Redux Toolkit, JWT</div>
+            <div><span class="font-mono-tech block uppercase tracking-wider text-[#F5F2EA]">Workflow</span>Git, GitHub, REST Testing</div>
+            <div><span class="font-mono-tech block uppercase tracking-wider text-[#F5F2EA]">Strengths</span>Fast Learner, Clean UI</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           03 — Education & Training (SLA Institute + Udemy)
+      ================================================================ -->
+      <section id="education" class="border-b border-hairline py-20 sm:py-24">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+          <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+            <div class="scroll-reveal lg:col-span-7">
+              <p class="font-mono-tech mb-3 text-xs uppercase tracking-[0.2em] accent-copper">03 &mdash; Academics</p>
+              <h2 class="font-display mb-8 text-4xl ink-main">Education</h2>
+
+              <div class="space-y-7 border-t border-hairline pt-7">
+                <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                  <div>
+                    <h3 class="text-lg font-semibold ink-main">Sri Krishna College of Engineering</h3>
+                    <p class="mt-0.5 text-sm ink-muted">Bachelor of Engineering (B.E.) &mdash; Computer Science &amp; Engineering</p>
+                  </div>
+                  <span class="font-mono-tech shrink-0 text-xs accent-teal">2020 &mdash; 2024</span>
+                </div>
+
+                <div class="flex flex-col gap-1 border-t border-hairline pt-6 sm:flex-row sm:items-baseline sm:justify-between">
+                  <div>
+                    <h3 class="text-lg font-semibold ink-main">St. Andrew&rsquo;s Higher Secondary School</h3>
+                    <p class="mt-0.5 text-sm ink-muted">Higher Secondary Education (PCBM)</p>
+                  </div>
+                  <span class="font-mono-tech shrink-0 text-xs ink-muted">2018 &mdash; 2020</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scroll-reveal lg:col-span-5">
+              <p class="font-mono-tech mb-3 text-xs uppercase tracking-[0.2em] accent-copper">Upskilling &amp; Credentials</p>
+              <h2 class="font-display mb-8 text-4xl ink-main">Training</h2>
+
+              <div class="space-y-4">
+                <div class="surface-card group rounded-2xl border p-6 hover:-translate-y-1 hover:border-[var(--accent)]">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="font-mono-tech text-[10px] uppercase tracking-[0.18em] accent-copper">SLA Institute</p>
+                    <span class="font-mono-tech flex items-center gap-1.5 text-[10px] uppercase tracking-wider accent-teal">
+                      <span class="anim-beacon inline-block h-1.5 w-1.5 rounded-full bg-accent-teal"></span>
+                      Pursuing
+                    </span>
+                  </div>
+                  <h3 class="font-display mt-2 text-2xl leading-snug ink-main">
+                    Full Stack Development Course
+                  </h3>
+                  <p class="mt-2 text-xs leading-relaxed ink-muted">
+                    Intensive hands-on training in full-stack web development covering MongoDB, Express.js, React.js, and Node.js.
+                  </p>
+                </div>
+
+                <div class="surface-card group rounded-2xl border p-6 hover:-translate-y-1 hover:border-[var(--accent-teal)]">
+                  <p class="font-mono-tech text-[10px] uppercase tracking-[0.18em] accent-teal">Udemy &middot; Completed</p>
+                  <h3 class="font-display mt-1.5 text-xl leading-snug ink-main">
+                    Web Development Course (CSS, Bootstrap, JavaScript)
+                  </h3>
+                  <span class="mt-3 inline-flex items-center gap-1.5 border-b border-hairline pb-0.5 font-mono-tech text-[10px] uppercase tracking-wider ink-sub">
+                    Verified Credential Badge
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           04 — Earlier Operations Background
+      ================================================================ -->
+      <section id="experience" class="border-b border-hairline py-16 sm:py-20">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+          <div class="scroll-reveal grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-4">
+              <p class="font-mono-tech mb-2 text-[11px] uppercase tracking-[0.18em] ink-muted">04 &mdash; Earlier Roles</p>
+              <h2 class="font-display text-3xl ink-main">Prior Background</h2>
+              <p class="mt-2.5 text-xs leading-relaxed ink-muted">
+                Previous workplace experience outside software that built strong process discipline, attention to detail, and team reliability.
+              </p>
+            </div>
+
+            <div class="border-t border-hairline lg:col-span-8">
+              <details class="group border-b border-hairline">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 py-4">
+                  <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                    <span class="text-sm font-medium ink-main">Material Coordinator &amp; Helper &mdash; Flex (Flextronics)</span>
+                    <span class="font-mono-tech text-[11px] ink-muted">Former &middot; 2026</span>
+                  </div>
+                  <span class="exp-plus text-lg font-light ink-muted" aria-hidden="true">+</span>
+                </summary>
+                <div class="exp-content pb-5 text-xs leading-relaxed ink-muted">
+                  Coordinated SMT components, barcode chamber tracking, RTS/MR3 replenishment, and Baan ERP / Infor LN Kanban &amp; BOM workflows across production lines.
+                </div>
+              </details>
+
+              <details class="group border-b border-hairline">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 py-4">
+                  <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                    <span class="text-sm font-medium ink-main">Associate &mdash; Motherson Wiring India Limited</span>
+                    <span class="font-mono-tech text-[11px] ink-muted">Aug &mdash; Dec 2025</span>
+                  </div>
+                  <span class="exp-plus text-lg font-light ink-muted" aria-hidden="true">+</span>
+                </summary>
+                <div class="exp-content pb-5 text-xs leading-relaxed ink-muted">
+                  CKT board testing and wiring harness quality inspection covering Royal Enfield circuits and Daimler chassis line standards.
+                </div>
+              </details>
+
+              <details class="group border-b border-hairline">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 py-4">
+                  <div class="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
+                    <span class="text-sm font-medium ink-main">Process Associate &mdash; Damsar Enterprises</span>
+                    <span class="font-mono-tech text-[11px] ink-muted">Feb &mdash; Jul 2025</span>
+                  </div>
+                  <span class="exp-plus text-lg font-light ink-muted" aria-hidden="true">+</span>
+                </summary>
+                <div class="exp-content pb-5 text-xs leading-relaxed ink-muted">
+                  Maintained high-accuracy U.S. bank customer KYC record updates with strict confidentiality and dependable operational speed.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           05 — Contact / Hiring Section
+      ================================================================ -->
+      <section id="contact" class="py-20 sm:py-28">
+        <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+          <div class="grid grid-cols-1 gap-14 lg:grid-cols-12">
+            <div class="scroll-reveal lg:col-span-7">
+              <p class="font-mono-tech mb-4 text-xs uppercase tracking-[0.2em] accent-copper">05 &mdash; Open to Opportunities</p>
+              <h2 class="font-display text-[clamp(2.8rem,6vw,4.75rem)] leading-[0.99] tracking-[-0.02em] ink-main">
+                Looking for my next <em class="italic accent-teal">developer</em> role.
+              </h2>
+              <p class="mt-6 max-w-md text-sm leading-relaxed ink-muted sm:text-base">
+                Available immediately for Frontend, React, or MERN Stack Developer internships and fresher roles in Chennai or remote.
+              </p>
+
+              <div class="mt-9 grid max-w-md grid-cols-1 gap-3 sm:grid-cols-2">
+                <div class="surface-card rounded-xl border p-4 sm:col-span-2">
+                  <span class="font-mono-tech block text-[10px] uppercase tracking-[0.16em] ink-muted">Email</span>
+                  <span class="mt-1 block break-all text-sm font-medium ink-main">hemanathan98007@gmail.com</span>
+                </div>
+                <div class="surface-card rounded-xl border p-4">
+                  <span class="font-mono-tech block text-[10px] uppercase tracking-[0.16em] ink-muted">Phone</span>
+                  <span class="mt-1 block text-sm font-medium ink-main">+91 9344363552</span>
+                </div>
+                <div class="surface-card rounded-xl border p-4">
+                  <span class="font-mono-tech block text-[10px] uppercase tracking-[0.16em] ink-muted">Location</span>
+                  <span class="mt-1 block text-sm font-medium ink-main">Chennai, Tamil Nadu</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="scroll-reveal lg:col-span-5">
+              <div class="surface-card shadow-elevated rounded-2xl border p-7 sm:p-8">
+                <h3 class="font-display text-2xl ink-main">Reach out for hiring</h3>
+                <p class="mt-1 text-xs ink-muted">Have an opening or interview? Send a quick note.</p>
+
+                <div class="mt-6 space-y-5">
+                  <div>
+                    <label for="c-name" class="font-mono-tech block text-[10px] uppercase tracking-[0.16em] ink-muted">Recruiter / Name</label>
+                    <input id="c-name" type="text" placeholder="Your name" class="input-line mt-2 w-full pb-2 text-sm placeholder:opacity-50" />
+                  </div>
+                  <div>
+                    <label for="c-mail" class="font-mono-tech block text-[10px] uppercase tracking-[0.16em] ink-muted">Email</label>
+                    <input id="c-mail" type="email" placeholder="you@company.com" class="input-line mt-2 w-full pb-2 text-sm placeholder:opacity-50" />
+                  </div>
+                  <div>
+                    <label for="c-msg" class="font-mono-tech block text-[10px] uppercase tracking-[0.16em] ink-muted">Role or Interview Details</label>
+                    <textarea id="c-msg" rows="3" placeholder="Tell me about the role, team, or interview process..." class="input-line mt-2 w-full resize-none pb-2 text-sm placeholder:opacity-50"></textarea>
+                  </div>
+                  <button type="button" class="btn-primary w-full cursor-pointer rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+                    Send Message →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         Giant Monogram Watermark Footer
+    ================================================================ -->
+    <footer class="relative overflow-hidden border-t border-hairline pb-10 pt-14">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10">
+        <div aria-hidden="true" class="watermark-text pointer-events-none select-none font-display text-[clamp(5.5rem,20vw,15rem)] leading-[0.82] tracking-[-0.04em]">
+          HT<span class="accent-copper opacity-60">.</span>
+        </div>
+
+        <div class="mt-8 flex flex-col items-start justify-between gap-4 border-t border-hairline pt-6 text-xs ink-muted sm:flex-row sm:items-center">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-display text-lg ink-main">Hemanathan T</span>
+            <span class="opacity-40">/</span>
+            <span>Aspiring MERN Stack Developer &middot; Chennai</span>
+          </div>
+
+          <div class="flex items-center gap-6">
+            <button type="button" class="link-underline cursor-pointer hover:text-[var(--ink)]">GitHub</button>
+            <button type="button" class="link-underline cursor-pointer hover:text-[var(--ink)]">LinkedIn</button>
+            <a href="#top" class="font-medium ink-main transition-colors hover:text-[var(--accent)]">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

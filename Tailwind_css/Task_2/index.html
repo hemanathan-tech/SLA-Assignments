@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day-14 Code Club—Dashboard</title>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Custom Theme & Pure CSS Keyframe Animations -->
+  <style type="text/tailwindcss">
+    :root {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --animate-float: float 7s ease-in-out infinite;
+      --animate-fade-up: fadeUp 0.6s ease-out both;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-10px) scale(1.03);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<!-- overflow-x-clip keeps sticky navbar working while preventing page-level horizontal scroll at 360px -->
+<body id="top" class="relative min-h-screen overflow-x-clip bg-slate-950 font-sans text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Ambient Animated Background Glows (strictly clipped inside fixed viewport wrapper) -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="animate-float absolute -top-24 left-1/4 h-64 w-64 rounded-full bg-emerald-600/15 blur-3xl"></div>
+    <div class="animate-float absolute top-1/3 -right-16 h-72 w-72 rounded-full bg-teal-500/10 blur-3xl [animation-delay:2.5s]"></div>
+  </div>
+
+  <!-- 1. Minimized Sticky Glassmorphic Navbar (Stacks below 640px, Row at sm: 640px+) -->
+  <nav class="sticky top-0 z-20 border-b border-emerald-500/20 bg-slate-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-2.5 sm:flex-row sm:gap-4">
+      <!-- Brand with Pulsing Emerald Dot -->
+      <a href="#top" class="group flex items-center gap-2">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+        </span>
+        <strong class="text-base font-bold tracking-tight text-slate-50 transition-colors group-hover:text-emerald-300">
+          Code Club
+        </strong>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="flex items-center gap-5 text-sm font-medium text-slate-300">
+        <a href="#join" class="relative py-0.5 transition-colors hover:text-emerald-300 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full">
+          Join
+        </a>
+        <a href="#courses" class="relative py-0.5 transition-colors hover:text-emerald-300 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full">
+          Courses
+        </a>
+        <a href="#plan" class="relative py-0.5 transition-colors hover:text-emerald-300 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full">
+          Plan
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mx-auto w-full max-w-5xl space-y-8 px-4 py-7">
+
+    <!-- 2. Compact Sign-Up Form Section -->
+    <section id="join" class="animate-fade-up w-full max-w-full scroll-mt-28 rounded-2xl border border-slate-800/90 bg-slate-900/70 p-5 shadow-xl shadow-emerald-950/20">
+      <div class="mx-auto w-full max-w-xl">
+        <h1 class="text-lg font-bold tracking-tight text-slate-50 sm:text-xl">
+          Join the study group
+        </h1>
+        <p class="mt-1 text-xs text-slate-400 sm:text-sm">
+          Enter your email to get weekly practice labs and layout challenges.
+        </p>
+
+        <!-- Pure HTML5 + Tailwind Peer Validation Form -->
+        <form action="#courses" class="mt-4 w-full">
+          <label for="email" class="sr-only">Email address</label>
+          <div class="flex flex-col gap-2.5 sm:flex-row sm:items-start">
+            <div class="min-w-0 flex-1">
+              <input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+                class="peer w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition-all duration-200 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+              />
+              <!-- Pure CSS Live Validation Feedback -->
+              <p class="mt-1.5 hidden text-xs font-medium text-emerald-400 peer-valid:block">
+                ✓ Valid email address
+              </p>
+              <p class="mt-1.5 hidden text-xs font-medium text-amber-400 peer-[&:not(:placeholder-shown):invalid]:block">
+                ! Please enter a valid email address
+              </p>
+            </div>
+            <button
+              type="submit"
+              class="w-full shrink-0 cursor-pointer rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-md shadow-emerald-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:from-emerald-400 hover:to-teal-400 active:translate-y-0 sm:w-auto"
+            >
+              Join
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Minimized Courses Section -->
+    <section id="courses" class="w-full max-w-full scroll-mt-28">
+      <div class="mb-3.5 flex items-center justify-between gap-2">
+        <h2 class="text-lg font-bold tracking-tight text-slate-50">Courses</h2>
+        <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+          4 Modules
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+        <!-- Course Card 1 -->
+        <article class="group relative min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-lg hover:shadow-emerald-950/30">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-emerald-400 to-teal-500 opacity-75 transition-opacity group-hover:opacity-100"></div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-emerald-400">HTML Basics</h3>
+            <span class="text-xs font-medium text-slate-400">100%</span>
+          </div>
+          <p class="mt-1 truncate text-xs text-slate-400">Build semantic, accessible pages with clean tags.</p>
+          <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div class="h-full w-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400"></div>
+          </div>
+        </article>
+
+        <!-- Course Card 2 -->
+        <article class="group relative min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-500/40 hover:shadow-lg hover:shadow-teal-950/30">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-teal-400 to-cyan-500 opacity-75 transition-opacity group-hover:opacity-100"></div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-teal-300">CSS Layouts</h3>
+            <span class="text-xs font-medium text-slate-400">75%</span>
+          </div>
+          <p class="mt-1 truncate text-xs text-slate-400">Practise responsive Flexbox and Grid tracks.</p>
+          <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div class="h-full w-3/4 rounded-full bg-gradient-to-r from-teal-500 to-cyan-400"></div>
+          </div>
+        </article>
+
+        <!-- Course Card 3 -->
+        <article class="group relative min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-400/40 hover:shadow-lg hover:shadow-emerald-950/30">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-emerald-400 to-lime-400 opacity-75 transition-opacity group-hover:opacity-100"></div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-emerald-300">Tailwind CSS</h3>
+            <span class="text-xs font-medium text-slate-400">50%</span>
+          </div>
+          <p class="mt-1 truncate text-xs text-slate-400">Style dark themes, utilities, and smooth motion.</p>
+          <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div class="h-full w-1/2 rounded-full bg-gradient-to-r from-emerald-400 to-lime-400"></div>
+          </div>
+        </article>
+
+        <!-- Course Card 4 -->
+        <article class="group relative min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400/40 hover:shadow-lg hover:shadow-amber-950/20">
+          <div class="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-amber-400 to-emerald-400 opacity-75 transition-opacity group-hover:opacity-100"></div>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-amber-300">JavaScript Basics</h3>
+            <span class="text-xs font-medium text-slate-400">20%</span>
+          </div>
+          <p class="mt-1 truncate text-xs text-slate-400">Add DOM interactivity, events, and state logic.</p>
+          <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div class="h-full w-1/5 rounded-full bg-gradient-to-r from-amber-400 to-emerald-400"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Study Plan Table Section (Sideways scroll at 360px inside wrapper only) -->
+    <section id="plan" class="w-full max-w-full scroll-mt-28">
+      <div class="mb-3.5 flex items-center justify-between gap-2">
+        <h2 class="text-lg font-bold tracking-tight text-slate-50">Study plan</h2>
+        <!-- Mobile-only swipe hint badge -->
+        <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 sm:hidden">
+          Swipe table →
+        </span>
+      </div>
+
+      <!-- Dedicated horizontal scroll wrapper -->
+      <div class="w-full overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/70">
+        <table class="w-full min-w-[480px] border-collapse text-left text-sm">
+          <thead class="bg-emerald-950/90 text-xs uppercase tracking-wider text-emerald-200">
+            <tr>
+              <th class="whitespace-nowrap px-4 py-3 font-semibold">Day</th>
+              <th class="whitespace-nowrap px-4 py-3 font-semibold">Topic</th>
+              <th class="whitespace-nowrap px-4 py-3 font-semibold">Focus</th>
+              <th class="whitespace-nowrap px-4 py-3 font-semibold">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/80">
+            <tr class="transition-colors hover:bg-emerald-950/30 even:bg-slate-800/40">
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-slate-100">Monday</td>
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-emerald-300">HTML</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-400">Semantic tags &amp; forms</td>
+              <td class="whitespace-nowrap px-4 py-3">
+                <span class="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">Done</span>
+              </td>
+            </tr>
+            <tr class="transition-colors hover:bg-emerald-950/30 even:bg-slate-800/40">
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-slate-100">Tuesday</td>
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-teal-300">CSS</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-400">Flexbox &amp; Grid</td>
+              <td class="whitespace-nowrap px-4 py-3">
+                <span class="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">Done</span>
+              </td>
+            </tr>
+            <tr class="transition-colors hover:bg-emerald-950/30 even:bg-slate-800/40">
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-slate-100">Wednesday</td>
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-emerald-300">Tailwind</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-400">Responsive utilities</td>
+              <td class="whitespace-nowrap px-4 py-3">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-300">
+                  <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400"></span>
+                  In Progress
+                </span>
+              </td>
+            </tr>
+            <tr class="transition-colors hover:bg-emerald-950/30 even:bg-slate-800/40">
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-slate-100">Thursday</td>
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-amber-300">JavaScript</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-400">DOM &amp; events</td>
+              <td class="whitespace-nowrap px-4 py-3">
+                <span class="inline-flex items-center rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-400">Upcoming</span>
+              </td>
+            </tr>
+            <tr class="transition-colors hover:bg-emerald-950/30 even:bg-slate-800/40">
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-slate-100">Friday</td>
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-emerald-300">Mini Project</td>
+              <td class="whitespace-nowrap px-4 py-3 text-slate-400">Dashboard review</td>
+              <td class="whitespace-nowrap px-4 py-3">
+                <span class="inline-flex items-center rounded-full bg-slate-800 px-2.5 py-0.5 text-xs font-medium text-slate-400">Upcoming</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. Compact Single-Line Footer -->
+  <footer class="mt-8 border-t border-emerald-500/15 bg-slate-950/90 py-4 text-center text-xs text-slate-400">
+    <strong class="text-emerald-400">Code Club</strong> • Practice Lab
+  </footer>
+
+</body>
+</html>
