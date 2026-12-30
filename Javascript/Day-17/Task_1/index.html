@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS - Conditions and Control Statements</title>
+</head>
+<body>
+    <h2>Task - 1 Conditions and Control Statements</h2>
+    <script>
+    function checkAttendance(totalClasses, attendedClasses) {
+  const attendancePercentage = (attendedClasses / totalClasses) * 100;
+
+  console.log(`Attendance Percentage: ${attendancePercentage}%`);
+
+  if (attendancePercentage < 75) {
+    console.log("Low Attendance Warning");
+  }
+}
+
+
+checkAttendance(100, 65); 
+
+checkAttendance(100, 75); 
+checkAttendance(100, 74.9);
+checkAttendance(100, 100); 
+
+</script>
+</body>
+</html>

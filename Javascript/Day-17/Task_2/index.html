@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> JS - Conditions and Control Statements </title>
+</head>
+<body>
+
+    <h2>Task - 2 Conditions and Control Statements</h2>
+<script>function withdrawMoney(balance, withdrawalAmount) {
+  let accountBalance = balance;
+
+  if (withdrawalAmount > 0 && withdrawalAmount <= accountBalance) {
+    accountBalance -= withdrawalAmount;
+    console.log("Withdrawal Successful");
+    console.log(`Remaining Balance: ₹${accountBalance}`);
+  } else {
+    console.log("Invalid Amount or Insufficient Balance");
+  }
+}
+
+withdrawMoney(10000, 3000);
+
+
+withdrawMoney(10000, 10000);
+withdrawMoney(10000, 0); 
+withdrawMoney(10000, -500); 
+withdrawMoney(10000, 15000); 
+
+</script>
+
+    
+</body>
+</html>

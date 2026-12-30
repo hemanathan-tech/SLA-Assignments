@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> JS - Conditions and Control Statements </title>
+</head>
+<body>
+    
+    <h2>Task - 3 Conditions and Control Statements</h2>
+
+<script>
+
+function calculateGrade(tamil, english, maths, science, socialScience) {
+  const totalMarks = tamil + english + maths + science + socialScience;
+  const percentage = (totalMarks / 500) * 100;
+  let grade = "";
+  let result = "Pass";
+
+  if (
+    tamil < 35 ||
+    english < 35 ||
+    maths < 35 ||
+    science < 35 ||
+    socialScience < 35
+  ) {
+    result = "Fail";
+    grade = "N/A";
+    console.log("Fail");
+  } else {
+    if (percentage >= 90) {
+      grade = "A+";
+    } else if (percentage >= 80) {
+      grade = "A";
+    } else if (percentage >= 70) {
+      grade = "B";
+    } else if (percentage >= 60) {
+      grade = "C";
+    } else if (percentage >= 50) {
+      grade = "D";
+    } else {
+      grade = "E";
+      result = "Fail";
+    }
+  }
+
+  console.log(
+    `Total Marks: ${totalMarks}\nPercentage: ${percentage}%\nGrade: ${grade}\nResult: ${result}`
+  );
+}
+
+
+calculateGrade(85, 75, 90, 80, 70);
+
+
+calculateGrade(95, 92, 90, 91, 94); 
+calculateGrade(75, 72, 70, 74, 70); 
+calculateGrade(65, 62, 60, 61, 62); 
+calculateGrade(55, 52, 50, 54, 54); 
+calculateGrade(45, 42, 40, 44, 44); 
+calculateGrade(95, 95, 95, 95, 30); 
+
+</script>
+</body>
+</html>
+
